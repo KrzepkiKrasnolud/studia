@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pl.crypto.zad1.Controller">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <GridPane alignment="CENTER" hgap="5">
+        <columnConstraints>
+            <ColumnConstraints />
+            <ColumnConstraints />
+            <ColumnConstraints />
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+        </rowConstraints>
+
+        <Label text="Klucz 1" />
+        <Label text="Klucz 2" GridPane.columnIndex="1" />
+        <Label text="Klucz 3" GridPane.columnIndex="2" />
+
+        <TextField fx:id="key1" GridPane.rowIndex="1" />
+        <TextField fx:id="key2" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+        <TextField fx:id="key3" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+    </GridPane>
+    <GridPane alignment="CENTER" hgap="5" layoutX="30.0" layoutY="30.0">
+        <columnConstraints>
+            <ColumnConstraints/>
+            <ColumnConstraints/>
+            <ColumnConstraints/>
+            <ColumnConstraints/>
+            <ColumnConstraints/>
+            <ColumnConstraints/>
+            <ColumnConstraints/>
+            <ColumnConstraints/>
+            <ColumnConstraints/>
+            <ColumnConstraints/>
+            <ColumnConstraints/>
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints/>
+            <RowConstraints/>
+        </rowConstraints>
+        <Button layoutX="161.0" layoutY="10.0" mnemonicParsing="false" onAction="#loadKeys" prefHeight="30.0" text="Wczytaj klucze" GridPane.columnIndex="1" GridPane.halignment="CENTER"/>
+        <Button layoutX="236.0" layoutY="10.0" mnemonicParsing="false" onAction="#keyGenButton" prefHeight="30.0" text="Generuj klucze" GridPane.columnIndex="3"/>
+        <Button mnemonicParsing="false" onAction="#saveKeys" prefHeight="30.0" text="Zapisz klucze" GridPane.columnIndex="5"/>
+    </GridPane>
+    <Separator prefWidth="200.0" />
+
+    <GridPane alignment="CENTER" hgap="5.0" vgap="10.0">
+        <columnConstraints>
+            <ColumnConstraints />
+            <ColumnConstraints />
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+         <RowConstraints />
+         <RowConstraints minHeight="10.0" prefHeight="30.0" />
+        </rowConstraints>
+         <RadioButton fx:id="chooseWindow" mnemonicParsing="false" text="Okno" GridPane.halignment="RIGHT">
+         <GridPane.margin>
+            <Insets left="20.0" />
+         </GridPane.margin>
+      </RadioButton>
+         <RadioButton fx:id="chooseFile" mnemonicParsing="false" text="Plik" GridPane.columnIndex="1" GridPane.halignment="LEFT" />
+
+              <TextArea fx:id="plaintextWindow" prefWidth="300.0" promptText="Tu podaj tekst jawny" wrapText="true" GridPane.rowIndex="1" />
+        <TextArea fx:id="cipherWindow" prefWidth="300.0" promptText="Tu podaj szyfrogram" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+        <GridPane alignment="CENTER" prefWidth="253.0" GridPane.rowIndex="2">
+            <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="229.33334350585938" minWidth="10.0"
+                                   prefWidth="202.66668701171875"/>
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="144.66668701171875" minWidth="10.0"
+                                   prefWidth="97.99997965494794"/>
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                <RowConstraints/>
+            </rowConstraints>
+            <Label text="Otwórz plik z tekstem jawnym:" GridPane.halignment="RIGHT">
+                <GridPane.margin>
+                    <Insets/>
+                </GridPane.margin>
+            </Label>
+            <Button mnemonicParsing="false" onAction="#openPlaintextFile" text="Otwórz" GridPane.columnIndex="1"
+                    GridPane.halignment="LEFT">
+                <GridPane.margin>
+                    <Insets left="10.0"/>
+                </GridPane.margin>
+            </Button>
+        </GridPane>
+        <GridPane alignment="CENTER" GridPane.columnIndex="1" GridPane.rowIndex="2">
+            <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="234.0000203450521" minWidth="10.0"
+                                   prefWidth="196.66666666666666"/>
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="144.66668701171875" minWidth="10.0"
+                                   prefWidth="105.33333333333334"/>
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                <RowConstraints/>
+            </rowConstraints>
+            <Label text="Otwórz plik z szyfrogramem:" GridPane.halignment="RIGHT"/>
+            <Button mnemonicParsing="false" onAction="#openCiphertextFile" text="Otwórz" GridPane.columnIndex="1"
+                    GridPane.halignment="LEFT">
+                <GridPane.margin>
+                    <Insets left="10.0"/>
+                </GridPane.margin>
+            </Button>
+        </GridPane>
+        <GridPane alignment="CENTER" layoutX="317.0" layoutY="37.0" GridPane.rowIndex="3">
+            <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="234.0000203450521" minWidth="10.0"
+                                   prefWidth="203.3333740234375"/>
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="144.66668701171875" minWidth="10.0"
+                                   prefWidth="99.33329264322919"/>
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                <RowConstraints/>
+            </rowConstraints>
+            <Label text="Zapisz plik z tekstem jawnym:" GridPane.halignment="RIGHT"/>
+            <Button mnemonicParsing="false" onAction="#savePlaintextFile" text="Zapisz" GridPane.columnIndex="1"
+                    GridPane.halignment="LEFT">
+                <GridPane.margin>
+                    <Insets left="10.0"/>
+                </GridPane.margin>
+            </Button>
+        </GridPane>
+        <GridPane alignment="CENTER" layoutX="10.0" layoutY="280.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+            <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="234.0000203450521" minWidth="10.0" prefWidth="200.0"/>
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="144.66668701171875" minWidth="10.0"
+                                   prefWidth="102.66666666666669"/>
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                <RowConstraints/>
+            </rowConstraints>
+            <Label text="Zapisz plik z szyfrogramem:" GridPane.halignment="RIGHT">
+                <GridPane.margin>
+                    <Insets right="3.0"/>
+                </GridPane.margin>
+            </Label>
+            <Button mnemonicParsing="false" onAction="#saveCiphertextFile" text="Zapisz" GridPane.columnIndex="1"
+                    GridPane.halignment="LEFT">
+                <GridPane.margin>
+                    <Insets left="8.0"/>
+                </GridPane.margin>
+            </Button>
+        </GridPane>
+
+        <Button mnemonicParsing="false" onAction="#encodeButton" prefHeight="60.0" text="Zaszyfruj" GridPane.halignment="RIGHT" GridPane.rowIndex="5" />
+        <Button mnemonicParsing="false" onAction="#decodeButton" prefHeight="60.0" text="Odszyfruj" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="5" />
+    </GridPane>
+   <TextField fx:id="console" alignment="CENTER" editable="false" maxWidth="700.0" />
+</VBox>
